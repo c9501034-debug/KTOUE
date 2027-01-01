@@ -1,4 +1,4 @@
-const CACHE = "ledger-20270101125542";
+const CACHE = "ledger-20270101132602";
 const ASSETS = ["./", "index.html", "app.js", "app.css", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
