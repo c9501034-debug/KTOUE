@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<title>KTOUE</title>
+<meta name="theme-color" content="#EFE8D8" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1E1A14" media="(prefers-color-scheme: dark)" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="KTOUE" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" href="icons/icon-192.png" />
+<link rel="stylesheet" href="app.css" />
+<style>
+  :root{
+    --paper:#EFE8D8; --line:#D9CDA9; --card:#FBF8F0; --ink:#2A231C; --ink-soft:#7A6E5C;
+    --seal:#B23B2E; --seal-soft:#F1DAD3; --jade:#2F6F5E; --jade-soft:#D7E6DE;
+    --gold:#C9B896; --amber:#B8863B; --amber-soft:#EFE0C4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1E1A14; --line:#4A4130; --card:#2A2419; --ink:#EDE6D6; --ink-soft:#A89A80;
+      --seal:#D9584A; --seal-soft:#4A2620; --jade:#4FA98C; --jade-soft:#24413A;
+      --gold:#8A7A54; --amber:#D9A756; --amber-soft:#4A3B1E;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#1E1A14; --line:#4A4130; --card:#2A2419; --ink:#EDE6D6; --ink-soft:#A89A80;
+    --seal:#D9584A; --seal-soft:#4A2620; --jade:#4FA98C; --jade-soft:#24413A;
+    --gold:#8A7A54; --amber:#D9A756; --amber-soft:#4A3B1E;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; }
+  body{ margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,'Noto Sans TC',BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif; }
+  .font-serif-tc{ font-family:'Songti TC','Noto Serif TC','STSong','Source Han Serif TC',serif; }
+  .tabular{ font-variant-numeric: tabular-nums; }
+  input::placeholder{ color:var(--ink-soft); opacity:.6; }
+  input, button{ font-family:inherit; }
+  ::-webkit-scrollbar{ display:none; }
+  * { scrollbar-width:none; }
+  .no-scrollbar::-webkit-scrollbar{ display:none; }
+  button{ -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 0.12s ease, opacity 0.12s ease; }
+  button:active:not(:disabled){ transform: scale(0.96); opacity: 0.85; }
+  .zoom-safe{ font-size: 16px !important; }
+  html, body{ overscroll-behavior-y: contain; }
+  .sheet-scroll{ -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+  input:focus-visible, button:focus-visible{ outline: 2px solid var(--seal) !important; outline-offset: 2px !important; border-radius: 2px; }
+  input[type="number"]::-webkit-outer-spin-button, input[type="number"]::-webkit-inner-spin-button{ -webkit-appearance: none; margin: 0; }
+  input[type="number"]{ -moz-appearance: textfield; appearance: textfield; }
+  @keyframes backdropIn{ from{ opacity: 0; } to{ opacity: 1; } }
+  @keyframes sheetUp{ from{ transform: translateY(18px); opacity: 0; } to{ transform: translateY(0); opacity: 1; } }
+  @keyframes popIn{ from{ transform: scale(0.95); opacity: 0; } to{ transform: scale(1); opacity: 1; } }
+  @keyframes toastUp{ from{ transform: translateY(8px); opacity: 0; } to{ transform: translateY(0); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce){
+    button:active:not(:disabled){ transform: none; }
+    .backdrop-anim, .sheet-anim, .pop-anim, .toast-anim{ animation: none !important; }
+  }
+  .backdrop-anim{ animation: backdropIn 0.18s ease-out; }
+  .sheet-anim{ animation: sheetUp 0.22s cubic-bezier(0.16,1,0.3,1); }
+  .pop-anim{ animation: popIn 0.15s ease-out; }
+  .toast-anim{ animation: toastUp 0.2s ease-out; }
+  @keyframes fadeIn{ from{ opacity: 0; transform: translateY(4px); } to{ opacity: 1; transform: none; } }
+  .fade-in{ animation: fadeIn 0.2s ease-out; }
+  @keyframes skeletonPulse{ 0%,100%{ opacity: .3; } 50%{ opacity: .65; } }
+  .skeleton{ background: var(--line); animation: skeletonPulse 1.3s ease-in-out infinite; }
+  .entry-sheet{ height: min(94vh, 760px); height: min(94dvh, 760px); }
+  .tall-sheet{ height: min(92vh, 820px); height: min(92dvh, 820px); }
+  @media (prefers-reduced-motion: reduce){
+    .fade-in, .skeleton{ animation: none !important; }
+  }
+
+  html{ -webkit-text-size-adjust:100%; }
+  body{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+  input,textarea{ -webkit-user-select:text; user-select:text; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+ "name": "KTOUE",
+ "short_name": "KTOUE",
+ "description": "KTOUE 個人記帳：預算、定期、旅程外幣與分帳、載具發票匯入",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#EFE8D8",
+ "theme_color": "#EFE8D8",
+ "lang": "zh-Hant",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
